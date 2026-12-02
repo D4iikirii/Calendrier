@@ -61,8 +61,7 @@ button.add:disabled{opacity:.5}
   '<textarea id="back" maxlength="500" placeholder="Ce qui se cache derrière…" aria-label="Secret"></textarea>'+
   '<input type="file" id="photo" accept="image/*" aria-label="Photo (facultatif)">'+
   '<label class="chk"><input type="checkbox" id="prev"> Aperçu comme Tania (verrous activés)</label>'+
-  '<button class="add" id="addBtn">Ajouter la case</button>'+
-  '<button class="add" id="dlBtn" type="button" style="background:var(--muted)">Télécharger la page (à mettre en ligne)</button></section>'+
+  '<button class="add" id="addBtn">Ajouter la case</button></section>'+
   '<div id="msg" class="msg" hidden></div><div class="grid" id="grid"></div></main>';
   var grid=$("grid"),msg=$("msg"),panel=$("panel"),sub=$("sub"),addBtn=$("addBtn"),daySel=$("day"),prev=$("prev"),
       isEditor=false,artifact=null,busy=false,opened={},used={},anim=null;
@@ -198,12 +197,8 @@ button.add:disabled{opacity:.5}
   })();
 
   render();
-  (window.claude?Promise.all([claude.use("user"),claude.use("artifact"),claude.use("downloads")]):Promise.resolve([null,null,null])).then(function(r){
-    var user=r[0];artifact=r[1];var downloads=r[2];
-    $("dlBtn").addEventListener("click",function(){
-      if(!downloads){note("Téléchargement indisponible ici.");return}
-      downloads.save({filename:"index.html",data:buildDoc(cases)}).catch(function(){note("Téléchargement annulé.")});
-    });
+  (window.claude?Promise.all([claude.use("user"),claude.use("artifact")]):Promise.resolve([null,null])).then(function(r){
+    var user=r[0];artifact=r[1];
     if(!user||!artifact)return;
     return Promise.resolve(user.canEdit()).then(function(ed){
       if(!ed)return;

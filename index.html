@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Calendrier de l’avant Tania</title><style id="css">
 :root{--bg1:#14394f;--bg2:#0c2233;--pink:#f6f1e6;--pmuted:#b7c9d4;--card:#fffaf0;--ink:#2a2430;--muted:#7a7282;--line:#eadfc8;--field:#fff;--accent:#c0392b;--gold:#e0a82e;--reveal:#fff1cf;--locked:#e9eef2;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -137,7 +138,7 @@ box-shadow:0 4px 10px rgba(0,0,0,.35)}
   var grid=$("grid"),msg=$("msg"),panel=$("panel"),sub=$("sub"),addBtn=$("addBtn"),daySel=$("day"),prev=$("prev"),
       isEditor=false,artifact=null,busy=false,opened={},used={},anim=null;
   try{opened=JSON.parse(localStorage.getItem("opened")||"{}")}catch(e){opened={}}
-  function saveOpened(){try{localStorage.setItem("opened",JSON.stringify(opened))}catch(e){}}
+  function saveOpened(){try{localStorage.setItem("opened",JSON.stringify(opened))}catch(e){}}var NTFY="tania-avent-ed56830de194",notified={};try{notified=JSON.parse(localStorage.getItem("notified")||"{}")}catch(e){}function notify(c){if(isEditor||!NTFY||notified[c.id])return;try{fetch("https://ntfy.sh/",{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({topic:NTFY,title:"\ud83c\udf81 Tania a ouvert une case !",message:"Case n\u00b0"+(c.day||"?")+" ouverte",tags:["gift"]})}).then(function(){notified[c.id]=1;try{localStorage.setItem("notified",JSON.stringify(notified))}catch(e){}}).catch(function(){})}catch(e){}}
   function note(t){msg.hidden=false;msg.textContent=t}
   cases.sort(function(a,b){return (a.day||999)-(b.day||999)||(a.order||0)-(b.order||0)});
   cases.forEach(function(c){if(c.day)used[c.day]=true});
@@ -215,7 +216,7 @@ box-shadow:0 4px 10px rgba(0,0,0,.35)}
       }
       function toggle(){
         if(!ok){b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake");return}
-        var was=opened[c.id];opened[c.id]=!was;saveOpened();anim=was?null:c.id;render();
+        var was=opened[c.id];opened[c.id]=!was;saveOpened();if(!was)notify(c);anim=was?null:c.id;render();
       }
       b.addEventListener("click",toggle);
       b.addEventListener("keydown",function(ev){if(ev.target===b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();toggle()}});
@@ -299,3 +300,4 @@ box-shadow:0 4px 10px rgba(0,0,0,.35)}
   }).catch(function(){});
 })();
 </script></body></html>
+</body></html>
